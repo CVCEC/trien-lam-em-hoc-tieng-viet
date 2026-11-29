@@ -20,6 +20,8 @@ html{scroll-behavior:smooth}
 html,body{margin:0}
 body{font-family:var(--ttv-phong);color:var(--ch);background:var(--be);line-height:1.6;-webkit-font-smoothing:antialiased}
 .en{color:var(--mute)}
+/* Song ngữ theo bộ mẫu (TTV.ngonNgu): .nn-vi hiện ở tiếng Việt, .nn-en hiện ở English */
+html[data-tl-nn="en"] .nn-vi,html:not([data-tl-nn="en"]) .nn-en{display:none !important}
 button{font:inherit}
 .hero{text-align:center;padding:28px 20px 120px}
 .kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--wood-d);background:var(--ttv-nen);border:1px solid var(--ttv-vien);border-radius:999px;padding:4px 14px}
@@ -29,7 +31,7 @@ h1{font-size:clamp(32px,5.6vw,56px);font-weight:800;margin:12px 0 2px;line-heigh
 .intro{max-width:680px;margin:16px auto 0;font-size:17px}
 .intro .en{display:block;font-size:15px;margin-top:4px}
 .roomnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:980px;margin:22px auto 0;padding:0 16px}
-.roomnav a{border:1.5px solid var(--ttv-vien);background:var(--ttv-the);color:var(--ch);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px;text-decoration:none}
+.roomnav a{display:inline-flex;align-items:center;min-height:44px;border:1.5px solid var(--ttv-vien);background:var(--ttv-the);color:var(--ch);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px;text-decoration:none}
 .roomnav a:hover{background:var(--ttv-goc-nhat)}
 .roomnav a.tape{background:var(--ch);color:#fff;border-color:var(--ch)}
 .roomnav a:focus-visible{outline:3px solid var(--ttv-chu);outline-offset:2px}
@@ -119,7 +121,7 @@ section.room{margin-top:44px;scroll-margin-top:10px;padding:0 12px}
 .vans{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
 .van-chip{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--ttv-goc-nhat);color:var(--ttv-goc-dam);border:1px solid var(--ttv-vien)}
 .label-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.btn{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14.5px;color:#fff;background:var(--wood);border:0;border-radius:999px;padding:8px 15px;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;gap:7px;font-weight:700;font-size:14.5px;color:#fff;background:var(--wood);border:0;border-radius:999px;padding:8px 15px;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--ttv-chu)}
 .btn.ghost{background:var(--ttv-the);color:var(--wood-d);border:1.5px solid var(--ttv-vien)}
 .btn.ghost:hover{background:var(--ttv-goc-nhat)}
@@ -185,13 +187,13 @@ section.room{margin-top:44px;scroll-margin-top:10px;padding:0 12px}
 .lb-img img{max-width:100%;max-height:calc(100vh - 110px);height:auto;display:block;cursor:zoom-in;transition:transform .3s ease;transform-origin:var(--ox,50%) var(--oy,50%)}
 .lb-img img.zoom{transform:scale(2.1);cursor:zoom-out}
 .pager{display:flex;gap:8px}
-.pager button{border:1.5px solid var(--ttv-vien);background:var(--ttv-the);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--ch)}
+.pager button{min-height:44px;border:1.5px solid var(--ttv-vien);background:var(--ttv-the);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--ch)}
 .pager button[aria-pressed="true"]{background:var(--wood);color:#fff;border-color:var(--wood)}
 .lb-side{padding:22px 22px 24px;position:relative}
 .lb-side h3{margin:0;font-size:24px;font-weight:800;padding-right:44px;line-height:1.25}
 .lb-side .t-en{margin:0 0 4px;color:var(--mute);font-weight:600;font-style:italic}
 .lb-when{margin:0;font-size:15px;color:var(--mute)}
-.close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--ttv-vien);background:var(--ttv-the);font-size:22px;line-height:1;cursor:pointer;color:var(--ch)}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ttv-vien);background:var(--ttv-the);font-size:22px;line-height:1;cursor:pointer;color:var(--ch)}
 .close:focus-visible{outline:3px solid var(--ttv-chu)}
 .lines{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
 .lines li{background:var(--ttv-the);border:1px solid var(--ttv-vien);border-radius:10px;padding:9px 12px;display:grid;grid-template-columns:auto 1fr;gap:1px 12px;align-items:center}
@@ -207,7 +209,7 @@ section.room{margin-top:44px;scroll-margin-top:10px;padding:0 12px}
 .lb-audio > svg{width:150px;flex:none;height:auto}
 .lb-audio .key svg{width:16px;height:16px}
 .lb-audio .k{display:flex;flex-direction:column;gap:6px;min-width:0}
-.lb-audio .key{height:40px;min-width:0;align-self:flex-start}
+.lb-audio .key{height:44px;min-width:0;align-self:flex-start}
 .hint{margin-top:12px;font-size:13px;color:var(--ttv-chu-phu)}
 .lb-terms{margin:8px 0 0;font-size:13px;line-height:1.45}
 .lb-terms a{display:inline-block;padding:6px 0;min-height:44px;color:var(--ttv-goc-dam);font-weight:700}
@@ -219,7 +221,7 @@ section.room{margin-top:44px;scroll-margin-top:10px;padding:0 12px}
 .terms-box p.en{font-size:14px}
 .terms-box a{color:var(--wood-d);font-weight:700}
 .terms-box hr{border:0;border-top:1px solid var(--ttv-vien);margin:12px 0}
-.notice{display:inline-block;text-decoration:none;margin:14px auto 0;font-size:13.5px;background:var(--ttv-goc-nhat);color:var(--ttv-goc-dam);border:1px solid var(--ttv-vien);border-radius:999px;padding:5px 14px;font-weight:700}
+.notice{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 4px;min-height:44px;text-decoration:none;margin:14px auto 0;font-size:13.5px;background:var(--ttv-goc-nhat);color:var(--ttv-goc-dam);border:1px solid var(--ttv-vien);border-radius:999px;padding:5px 14px;font-weight:700}
 img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .frame-btn,.tape-btn,.bay,.lb-img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .print-only{display:none}
@@ -253,21 +255,21 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit
 <body>
 <header class="hero ttv-canh">
   <div class="kicker">Triển lãm · Exhibition</div>
-  <h1>Triển lãm Em học tiếng Việt</h1>
+  <h1 lang="vi">Triển lãm Em học tiếng Việt</h1>
   <p class="h1-en">Learning Vietnamese: a children's exhibition</p>
   <p class="intro">Những trang vở và giọng đọc của các em lớn lên ở Canada đang học tiếng Việt. Mỗi nét chữ, mỗi câu đọc là một bước nhỏ trên hành trình giữ tiếng nói của gia đình.
     <span class="en">Notebook pages and voices of children growing up in Canada as they learn Vietnamese. Every handwritten line and every sentence read aloud is a small step in keeping their family's language alive.</span></p>
   <div class="gioi-thieu">
     <img class="gt-trau" id="gt-trau" alt="Trâu Con" width="407" height="400">
     <div class="ttv-bong-thoai gt-loi">
-      <p>Chào các bạn! Mình là Trâu Con. Mời các bạn cùng mình đi xem những trang vở và nghe giọng đọc của các bạn nhỏ đang học tiếng Việt nhé!</p>
+      <p lang="vi">Chào các bạn! Mình là Trâu Con. Mời các bạn cùng mình đi xem những trang vở và nghe giọng đọc của các bạn nhỏ đang học tiếng Việt nhé!</p>
       <span class="en" lang="en">Hello! I'm Trâu Con. Come with me to see the notebook pages and hear the voices of young learners of Vietnamese.</span>
     </div>
   </div>
   <ol class="cach-xem" aria-label="Cách xem triển lãm · How to visit">
-    <li><a href="#phong-nghe" style="--m:var(--tt-lam)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1v-7H6v-2a6 6 0 0 1 12 0v2h-2v7h1a3 3 0 0 0 3-3v-6a8 8 0 0 0-8-8z"/></svg></span><b>Nghe băng</b><span class="vi">Chọn một cuộn băng trên kệ để nghe các bạn đọc.</span><span class="en" lang="en">Pick a tape from the shelf and listen.</span></a></li>
-    <li><a href="#gian-om" style="--m:var(--tt-hong)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></span><b>Dạo các gian tranh</b><span class="vi">Mỗi gian là một bài học: vần, câu và đoạn văn.</span><span class="en" lang="en">Each room is one lesson: rhymes, sentences, short essays.</span></a></li>
-    <li><a href="#gian-om" style="--m:var(--tt-la)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v2h2v2h-2v2H9v-2H7V9h2z"/></svg></span><b>Chạm để xem gần</b><span class="vi">Chạm vào tranh để phóng to nét chữ, đọc bản dịch và nghe các bạn đọc.</span><span class="en" lang="en">Tap a page to zoom in, read the translation and listen.</span></a></li>
+    <li><a href="#phong-nghe" style="--m:var(--tt-lam)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1v-7H6v-2a6 6 0 0 1 12 0v2h-2v7h1a3 3 0 0 0 3-3v-6a8 8 0 0 0-8-8z"/></svg></span><b><span class="nn-vi">Nghe băng</span><span class="nn-en" lang="en">Listen to the tapes</span></b><span class="vi">Chọn một cuộn băng trên kệ để nghe các bạn đọc.</span><span class="en" lang="en">Pick a tape from the shelf and listen.</span></a></li>
+    <li><a href="#gian-om" style="--m:var(--tt-hong)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></span><b><span class="nn-vi">Dạo các gian tranh</span><span class="nn-en" lang="en">Walk through the rooms</span></b><span class="vi">Mỗi gian là một bài học: vần, câu và đoạn văn.</span><span class="en" lang="en">Each room is one lesson: rhymes, sentences, short essays.</span></a></li>
+    <li><a href="#gian-om" style="--m:var(--tt-la)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v2h2v2h-2v2H9v-2H7V9h2z"/></svg></span><b><span class="nn-vi">Chạm để xem gần</span><span class="nn-en" lang="en">Tap to look closer</span></b><span class="vi">Chạm vào tranh để phóng to nét chữ, đọc bản dịch và nghe các bạn đọc.</span><span class="en" lang="en">Tap a page to zoom in, read the translation and listen.</span></a></li>
   </ol>
   <a class="notice" href="#dieu-khoan">Chỉ để xem · Phi lợi nhuận · Không sao chép <span style="font-weight:600">· View only, non-profit, no copying</span></a>
 </header>
@@ -327,7 +329,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit
 </section>
 
 <div class="org-line">
-  <div>Một hoạt động của <span class="org">Trường Tiếng Việt Của Em</span></div>
+  <div><span class="nn-vi">Một hoạt động của</span><span class="nn-en" lang="en">An activity of</span> <span class="org">Trường Tiếng Việt Của Em</span></div>
   <div>Canada Vietnam Cultural &amp; Educational Council (CVCEC)</div>
 </div>
 <footer data-ttv-chan></footer>
@@ -340,7 +342,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit
     <div class="lb-img"><img id="lb-img" alt=""><div class="pager" id="pager"></div></div>
     <div class="lb-side">
       <button class="close" id="lb-close" aria-label="Đóng · Close">&times;</button>
-      <h3 id="lb-title"></h3>
+      <h3 id="lb-title" lang="vi"></h3>
       <p class="t-en" id="lb-title-en"></p>
       <p class="lb-when" id="lb-when"></p>
       <div id="lb-body"></div>
@@ -412,18 +414,31 @@ function cassette(a, opts = {}){
   </svg>`;
 }
 
+/* ---------- Song ngữ: theo ngôn ngữ của bộ mẫu (TTV.ngonNgu, sự kiện "ttv-ngon-ngu") ---------- */
+function nhanNghe(dang){
+  return dang ? `<span><span class="nn-vi">Tạm dừng</span><span class="nn-en" lang="en">Pause</span></span>`
+              : `<span><span class="nn-vi">Nghe em đọc</span><span class="nn-en" lang="en">Listen</span></span>`;
+}
+function apNgonNgu(nn){
+  if (nn !== 'vi' && nn !== 'en') { try { nn = (window.TTV && TTV.ngonNgu) ? TTV.ngonNgu() : 'vi'; } catch(e) { nn = 'vi'; } }
+  document.documentElement.lang = nn === 'en' ? 'en' : 'vi';
+  document.documentElement.setAttribute('data-tl-nn', nn === 'en' ? 'en' : 'vi');
+}
+document.addEventListener('DOMContentLoaded', () => apNgonNgu());
+document.addEventListener('ttv-ngon-ngu', e => apNgonNgu(e.detail && e.detail.ngonNgu));
+
 /* ---------- Kệ băng và máy ---------- */
 const shelf = document.getElementById('shelf'), bay = document.getElementById('bay'), deck = document.getElementById('deck');
 DATA.audios.forEach(a => {
   const b = document.createElement('button');
   b.className = 'tape-btn'; b.dataset.tape = a.id;
-  b.innerHTML = cassette(a) + `<span class="cap">${esc(a.t)} · ${esc(a.ngay)}</span>`;
+  b.innerHTML = cassette(a) + `<span class="cap" lang="vi">${esc(a.t)} · ${esc(a.ngay)}</span>`;
   shelf.appendChild(b);
 });
 const player = document.getElementById('player');
 let current = null, playAll = false;
 function emptyBay(){
-  bay.innerHTML = `<svg viewBox="0 0 240 152" aria-hidden="true"><rect x="2" y="2" width="236" height="148" rx="12" fill="#232425" stroke="#3a3b3c" stroke-width="2" stroke-dasharray="6 6"/><text x="120" y="72" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#9A9A9A">Ngăn băng trống</text><text x="120" y="92" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="600" font-size="11" fill="#8F8F8F">Chọn một cuộn băng trên kệ</text></svg>`;
+  bay.innerHTML = `<svg viewBox="0 0 240 152" aria-hidden="true"><rect x="2" y="2" width="236" height="148" rx="12" fill="#232425" stroke="#3a3b3c" stroke-width="2" stroke-dasharray="6 6"/><text x="120" y="72" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#9A9A9A"><tspan class="nn-vi">Ngăn băng trống</tspan><tspan class="nn-en">Empty tape bay</tspan></text><text x="120" y="92" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="600" font-size="11" fill="#8F8F8F"><tspan class="nn-vi">Chọn một cuộn băng trên kệ</tspan><tspan class="nn-en">Pick a tape from the shelf</tspan></text></svg>`;
 }
 emptyBay();
 function updateTape(){
@@ -450,11 +465,11 @@ function syncUI(){
     const mine = current && current.id === la.dataset.aid && on;
     la.classList.toggle('spinning', mine);
     const k = la.querySelector('.key');
-    if (k) k.innerHTML = (mine ? ICON_PAUSE : ICON_PLAY) + `<span>${mine ? 'Tạm dừng' : 'Nghe em đọc'}</span>`;
+    if (k) k.innerHTML = (mine ? ICON_PAUSE : ICON_PLAY) + nhanNghe(mine);
   }
   document.querySelectorAll('[data-play]').forEach(b => {
     const mine = current && b.dataset.play === current.id && on;
-    b.innerHTML = (mine ? ICON_PAUSE : ICON_PLAY) + `<span>${mine ? 'Tạm dừng' : 'Nghe em đọc'}</span>`;
+    b.innerHTML = (mine ? ICON_PAUSE : ICON_PLAY) + nhanNghe(mine);
   });
 }
 function load(id, autoplay = true){
@@ -534,7 +549,7 @@ function trangTri(ri){
   </div>`;
 }
 const nav = document.getElementById('roomnav');
-nav.innerHTML = `<a class="tape" href="#phong-nghe">Phòng nghe chung</a>` + ROOMS.map(r => `<a href="#gian-${r.id}">${esc(r.t)}</a>`).join('');
+nav.innerHTML = `<a class="tape" href="#phong-nghe"><span class="nn-vi">Phòng nghe chung</span><span class="nn-en" lang="en">Listening room</span></a>` + ROOMS.map(r => `<a href="#gian-${r.id}"><span class="nn-vi">${esc(r.t)}</span><span class="nn-en" lang="en">${esc(r.te)}</span></a>`).join('');
 const roomsEl = document.getElementById('rooms');
 ROOMS.forEach(r => {
   const list = DATA.pieces.filter(p => p.room === r.id);
@@ -544,9 +559,9 @@ ROOMS.forEach(r => {
   sec.innerHTML = `<div class="wall" style="--nen-a:${nen[0]};--nen-b:${nen[1]};--nen-c:${nen[2]};--phong-mau:var(${TT_MAU[ri % TT_MAU.length]})">${trangTri(ri)}
     <div class="room-head">
       <div class="room-no">${esc(r.no)}</div>
-      <h2>${esc(r.t)}</h2>
+      <h2 lang="vi">${esc(r.t)}</h2>
       <p class="h2-en">${esc(r.te)}</p>
-      <p class="desc">${esc(r.d)}<span class="en">${esc(r.de)}</span></p>
+      <p class="desc"><span lang="vi">${esc(r.d)}</span><span class="en" lang="en">${esc(r.de)}</span></p>
     </div>
     <div class="gallery"></div></div>`;
   const g = sec.querySelector('.gallery');
@@ -565,13 +580,13 @@ ROOMS.forEach(r => {
         </button>
       </div>
       <div class="label">
-        <h3>${esc(p.t)}</h3>
+        <h3 lang="vi">${esc(p.t)}</h3>
         <p class="t-en">${esc(p.te)}</p>
         <p class="when">${esc(p.ngay)}</p>
-        ${p.van.length ? `<div class="vans">${p.van.map(v => `<span class="van-chip">vần ${esc(v)}</span>`).join('')}</div>` : ''}
+        ${p.van.length ? `<div class="vans">${p.van.map(v => `<span class="van-chip"><span class="nn-vi">vần</span><span class="nn-en" lang="en">rhyme</span> <span lang="vi">${esc(v)}</span></span>`).join('')}</div>` : ''}
         <div class="label-actions">
           <button class="btn" data-open="${esc(p.id)}">Xem gần <small>· Look closer</small></button>
-          ${a ? `<button class="btn ghost" data-play="${esc(a.id)}">${ICON_PLAY}<span>Nghe em đọc</span></button>` : ''}
+          ${a ? `<button class="btn ghost" data-play="${esc(a.id)}">${ICON_PLAY}${nhanNghe(false)}</button>` : ''}
         </div>
       </div>`;
     g.appendChild(el);
@@ -597,14 +612,14 @@ function openLb(id, fromHash){
   document.getElementById('lb-title-en').textContent = p.te;
   document.getElementById('lb-when').textContent = p.ngay + (p.van.length ? ' · vần ' + p.van.join(', ') : '');
   let body = '';
-  if (p.dong) body = `<ul class="lines">${p.dong.map(([v, vi, en]) => `<li class="${v ? '' : 'novan'}">${v ? `<span class="v">${esc(v)}</span>` : ''}<span class="vi">${esc(vi)}</span><span class="e">${esc(en)}</span></li>`).join('')}</ul>`;
+  if (p.dong) body = `<ul class="lines">${p.dong.map(([v, vi, en]) => `<li class="${v ? '' : 'novan'}">${v ? `<span class="v">${esc(v)}</span>` : ''}<span class="vi" lang="vi">${esc(vi)}</span><span class="e" lang="en">${esc(en)}</span></li>`).join('')}</ul>`;
   else if (p.tom) body = `<div class="tom"><small>TÓM TẮT · IN SHORT</small>${esc(p.tom)}<span class="en">${esc(p.tome)}</span></div>`;
   else body = `<div class="tom">Luyện viết vần ${p.van.map(esc).join(', ')} và các tiếng: đèn, pin, nến, cún.<span class="en">Practising the rhymes ${p.van.map(esc).join(', ')} with the words lamp, battery, candle and puppy.</span></div>`;
   document.getElementById('lb-body').innerHTML = body;
   const box = document.getElementById('lb-audio'), a = audioOf[id];
   if (a) {
     box.className = 'lb-audio'; box.dataset.aid = a.id;
-    box.innerHTML = cassette(a) + `<div class="k"><b>Nghe em đọc · Listen</b><span style="opacity:.8">${fmt(a.dur)}</span><button class="key play" id="lb-key">${ICON_PLAY}<span>Nghe em đọc</span></button></div>`;
+    box.innerHTML = cassette(a) + `<div class="k"><b>Nghe em đọc · Listen</b><span style="opacity:.8">${fmt(a.dur)}</span><button class="key play" id="lb-key">${ICON_PLAY}${nhanNghe(false)}</button></div>`;
     document.getElementById('lb-key').addEventListener('click', () => { playAll = false; load(a.id); });
   } else {
     box.className = 'lb-audio none'; delete box.dataset.aid;
