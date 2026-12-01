@@ -22,6 +22,8 @@ body{font-family:var(--ttv-phong);color:var(--ch);background:var(--be);line-heig
 .en{color:var(--mute)}
 /* Song ngữ theo bộ mẫu (TTV.ngonNgu): .nn-vi hiện ở tiếng Việt, .nn-en hiện ở English */
 html[data-tl-nn="en"] .nn-vi,html:not([data-tl-nn="en"]) .nn-en{display:none !important}
+/* Ở English: lời tiếng Anh là chữ chính (không còn màu mờ của dòng phụ) */
+html[data-tl-nn="en"] .en{color:inherit}
 button{font:inherit}
 .hero{text-align:center;padding:28px 20px 120px}
 .kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--wood-d);background:var(--ttv-nen);border:1px solid var(--ttv-vien);border-radius:999px;padding:4px 14px}
@@ -254,35 +256,35 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit
 </head>
 <body>
 <header class="hero ttv-canh">
-  <div class="kicker">Triển lãm · Exhibition</div>
+  <div class="kicker"><span class="nn-vi">Triển lãm · Exhibition</span><span class="nn-en" lang="en">Exhibition</span></div>
   <h1 lang="vi">Triển lãm Em học tiếng Việt</h1>
   <p class="h1-en">Learning Vietnamese: a children's exhibition</p>
-  <p class="intro">Những trang vở và giọng đọc của các em lớn lên ở Canada đang học tiếng Việt. Mỗi nét chữ, mỗi câu đọc là một bước nhỏ trên hành trình giữ tiếng nói của gia đình.
-    <span class="en">Notebook pages and voices of children growing up in Canada as they learn Vietnamese. Every handwritten line and every sentence read aloud is a small step in keeping their family's language alive.</span></p>
+  <p class="intro"><span class="nn-vi">Những trang vở và giọng đọc của các em lớn lên ở Canada đang học tiếng Việt. Mỗi nét chữ, mỗi câu đọc là một bước nhỏ trên hành trình giữ tiếng nói của gia đình.</span>
+    <span class="en" lang="en">Notebook pages and voices of children growing up in Canada as they learn Vietnamese. Every handwritten line and every sentence read aloud is a small step in keeping their family's language alive.</span></p>
   <div class="gioi-thieu">
     <img class="gt-trau" id="gt-trau" alt="Trâu Con" width="407" height="400">
     <div class="ttv-bong-thoai gt-loi">
-      <p lang="vi">Chào các bạn! Mình là Trâu Con. Mời các bạn cùng mình đi xem những trang vở và nghe giọng đọc của các bạn nhỏ đang học tiếng Việt nhé!</p>
+      <p class="nn-vi" lang="vi">Chào các bạn! Mình là Trâu Con. Mời các bạn cùng mình đi xem những trang vở và nghe giọng đọc của các bạn nhỏ đang học tiếng Việt nhé!</p>
       <span class="en" lang="en">Hello! I'm Trâu Con. Come with me to see the notebook pages and hear the voices of young learners of Vietnamese.</span>
     </div>
   </div>
-  <ol class="cach-xem" aria-label="Cách xem triển lãm · How to visit">
-    <li><a href="#phong-nghe" style="--m:var(--tt-lam)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1v-7H6v-2a6 6 0 0 1 12 0v2h-2v7h1a3 3 0 0 0 3-3v-6a8 8 0 0 0-8-8z"/></svg></span><b><span class="nn-vi">Nghe băng</span><span class="nn-en" lang="en">Listen to the tapes</span></b><span class="vi">Chọn một cuộn băng trên kệ để nghe các bạn đọc.</span><span class="en" lang="en">Pick a tape from the shelf and listen.</span></a></li>
-    <li><a href="#gian-om" style="--m:var(--tt-hong)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></span><b><span class="nn-vi">Dạo các gian tranh</span><span class="nn-en" lang="en">Walk through the rooms</span></b><span class="vi">Mỗi gian là một bài học: vần, câu và đoạn văn.</span><span class="en" lang="en">Each room is one lesson: rhymes, sentences, short essays.</span></a></li>
-    <li><a href="#gian-om" style="--m:var(--tt-la)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v2h2v2h-2v2H9v-2H7V9h2z"/></svg></span><b><span class="nn-vi">Chạm để xem gần</span><span class="nn-en" lang="en">Tap to look closer</span></b><span class="vi">Chạm vào tranh để phóng to nét chữ, đọc bản dịch và nghe các bạn đọc.</span><span class="en" lang="en">Tap a page to zoom in, read the translation and listen.</span></a></li>
+  <ol class="cach-xem" aria-label="Cách xem triển lãm · How to visit" data-aria-vi="Cách xem triển lãm · How to visit" data-aria-en="How to visit">
+    <li><a href="#phong-nghe" style="--m:var(--tt-lam)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1v-7H6v-2a6 6 0 0 1 12 0v2h-2v7h1a3 3 0 0 0 3-3v-6a8 8 0 0 0-8-8z"/></svg></span><b><span class="nn-vi">Nghe băng</span><span class="nn-en" lang="en">Listen to the tapes</span></b><span class="vi nn-vi">Chọn một cuộn băng trên kệ để nghe các bạn đọc.</span><span class="en" lang="en">Pick a tape from the shelf and listen.</span></a></li>
+    <li><a href="#gian-om" style="--m:var(--tt-hong)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></span><b><span class="nn-vi">Dạo các gian tranh</span><span class="nn-en" lang="en">Walk through the rooms</span></b><span class="vi nn-vi">Mỗi gian là một bài học: vần, câu và đoạn văn.</span><span class="en" lang="en">Each room is one lesson: rhymes, sentences, short essays.</span></a></li>
+    <li><a href="#gian-om" style="--m:var(--tt-la)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v2h2v2h-2v2H9v-2H7V9h2z"/></svg></span><b><span class="nn-vi">Chạm để xem gần</span><span class="nn-en" lang="en">Tap to look closer</span></b><span class="vi nn-vi">Chạm vào tranh để phóng to nét chữ, đọc bản dịch và nghe các bạn đọc.</span><span class="en" lang="en">Tap a page to zoom in, read the translation and listen.</span></a></li>
   </ol>
-  <a class="notice" href="#dieu-khoan">Chỉ để xem · Phi lợi nhuận · Không sao chép <span style="font-weight:600">· View only, non-profit, no copying</span></a>
+  <a class="notice" href="#dieu-khoan"><span class="nn-vi">Chỉ để xem · Phi lợi nhuận · Không sao chép <span style="font-weight:600">· View only, non-profit, no copying</span></span><span class="nn-en" lang="en">View only · Non-profit · No copying</span></a>
 </header>
 
-<nav class="roomnav" id="roomnav" aria-label="Các gian triển lãm · Rooms"></nav>
+<nav class="roomnav" id="roomnav" aria-label="Các gian triển lãm · Rooms" data-aria-vi="Các gian triển lãm · Rooms" data-aria-en="Exhibition rooms"></nav>
 
 <section class="listen" id="phong-nghe" data-ttv-nen="don-gian" aria-labelledby="listen-title">
   <div class="listen-head">
-    <div class="room-no">Phòng nghe chung · Listening room</div>
-    <h2 id="listen-title">Máy cát-xét của lớp</h2>
-    <p class="h2-en">The class tape player</p>
-    <p class="desc">Chọn một cuộn băng trên kệ để nghe, hoặc bấm “Phát cả cuộn” để nghe lần lượt giọng đọc của các em, từ tháng 8 đến tháng 11.
-      <span class="en">Pick a tape from the shelf, or press “Play all” to hear the children read one after another, from August to November.</span></p>
+    <div class="room-no"><span class="nn-vi">Phòng nghe chung · Listening room</span><span class="nn-en" lang="en">Listening room</span></div>
+    <h2 id="listen-title"><span class="nn-vi">Máy cát-xét của lớp</span><span class="nn-en" lang="en">The class tape player</span></h2>
+    <p class="h2-en nn-vi">The class tape player</p>
+    <p class="desc"><span class="nn-vi">Chọn một cuộn băng trên kệ để nghe, hoặc bấm “Phát cả cuộn” để nghe lần lượt giọng đọc của các em, từ tháng 8 đến tháng 11.</span>
+      <span class="en" lang="en">Pick a tape from the shelf, or press “Play all” to hear the children read one after another, from August to November.</span></p>
   </div>
 
   <div class="deck" id="deck">
@@ -297,16 +299,16 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit
       <div class="speaker" aria-hidden="true"></div>
     </div>
     <div class="keys">
-      <button class="key" id="k-prev" aria-label="Băng trước · Previous tape"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="key" id="k-prev" aria-label="Băng trước · Previous tape" data-aria-vi="Băng trước · Previous tape" data-aria-en="Previous tape"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
       <button class="key play" id="k-play" aria-label="Phát · Play" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="lbl">PLAY</span></button>
-      <button class="key" id="k-stop" aria-label="Dừng · Stop"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg><span class="lbl">STOP</span></button>
-      <button class="key" id="k-next" aria-label="Băng sau · Next tape"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-      <button class="key all" id="k-all" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 7h11v2H4zm0 4h11v2H4zm0 4h7v2H4zm13-2v6l5-3z"/></svg><span>Phát cả cuộn · Play all</span></button>
+      <button class="key" id="k-stop" aria-label="Dừng · Stop" data-aria-vi="Dừng · Stop" data-aria-en="Stop"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg><span class="lbl">STOP</span></button>
+      <button class="key" id="k-next" aria-label="Băng sau · Next tape" data-aria-vi="Băng sau · Next tape" data-aria-en="Next tape"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button class="key all" id="k-all" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 7h11v2H4zm0 4h11v2H4zm0 4h7v2H4zm13-2v6l5-3z"/></svg><span><span class="nn-vi">Phát cả cuộn · Play all</span><span class="nn-en" lang="en">Play all</span></span></button>
     </div>
   </div>
 
   <div class="shelf">
-    <h3>Kệ băng <span class="en">· Tape shelf</span></h3>
+    <h3><span class="nn-vi">Kệ băng <span class="en">· Tape shelf</span></span><span class="nn-en" lang="en">Tape shelf</span></h3>
     <div class="shelf-row" id="shelf"></div>
     <div class="shelf-board" aria-hidden="true"></div>
   </div>
@@ -314,17 +316,17 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit
 
 <div id="rooms"></div>
 
-<p class="note">Chạm vào bức tranh để xem gần từng nét chữ, đọc bản dịch tiếng Anh và nghe các em đọc.<br>
-  <span class="en">Tap a frame to look closely at the handwriting, read the English translation and hear the children read.</span></p>
+<p class="note"><span class="nn-vi">Chạm vào bức tranh để xem gần từng nét chữ, đọc bản dịch tiếng Anh và nghe các em đọc.<br></span>
+  <span class="en" lang="en">Tap a frame to look closely at the handwriting, read the English translation and hear the children read.</span></p>
 
 <section class="terms" id="dieu-khoan" aria-labelledby="terms-title">
   <div class="terms-box">
-    <h2 id="terms-title" tabindex="-1">Lưu ý về sử dụng tài liệu <span class="en">· Terms of use</span></h2>
-    <p>Các trang vở và bản ghi âm trong triển lãm này được đăng tải nhằm mục đích quan sát, và có thể được dùng cho nghiên cứu về tiếng Việt như một ngoại ngữ. Các nhà nghiên cứu ngôn ngữ muốn tìm hiểu thêm xin liên hệ <a href="mailto:contact@cvcec.org">contact@cvcec.org</a>.</p>
-    <p>Triển lãm hoàn toàn <b>phi lợi nhuận</b>. Tài liệu <b>không được</b> sử dụng vào mục đích thương mại, và không được sao chép, tải xuống hay chia sẻ lại dưới bất kỳ hình thức nào khi chưa có sự đồng ý bằng văn bản của CVCEC.</p>
-    <hr>
-    <p class="en">The notebook pages and recordings in this exhibition are published for observation and may be used for research on Vietnamese as a foreign language. Language researchers who would like more information may contact <a href="mailto:contact@cvcec.org">contact@cvcec.org</a>.</p>
-    <p class="en">This exhibition is entirely <b>non-profit</b>. The materials may <b>not</b> be used for any commercial purpose, and may not be copied, downloaded or shared in any form without written permission from CVCEC.</p>
+    <h2 id="terms-title" tabindex="-1"><span class="nn-vi">Lưu ý về sử dụng tài liệu <span class="en">· Terms of use</span></span><span class="nn-en" lang="en">Terms of use</span></h2>
+    <p class="nn-vi" lang="vi">Các trang vở và bản ghi âm trong triển lãm này được đăng tải nhằm mục đích quan sát, và có thể được dùng cho nghiên cứu về tiếng Việt như một ngoại ngữ. Các nhà nghiên cứu ngôn ngữ muốn tìm hiểu thêm xin liên hệ <a href="mailto:contact@cvcec.org">contact@cvcec.org</a>.</p>
+    <p class="nn-vi" lang="vi">Triển lãm hoàn toàn <b>phi lợi nhuận</b>. Tài liệu <b>không được</b> sử dụng vào mục đích thương mại, và không được sao chép, tải xuống hay chia sẻ lại dưới bất kỳ hình thức nào khi chưa có sự đồng ý bằng văn bản của CVCEC.</p>
+    <hr class="nn-vi">
+    <p class="en" lang="en">The notebook pages and recordings in this exhibition are published for observation and may be used for research on Vietnamese as a foreign language. Language researchers who would like more information may contact <a href="mailto:contact@cvcec.org">contact@cvcec.org</a>.</p>
+    <p class="en" lang="en">This exhibition is entirely <b>non-profit</b>. The materials may <b>not</b> be used for any commercial purpose, and may not be copied, downloaded or shared in any form without written permission from CVCEC.</p>
   </div>
 </section>
 
@@ -341,14 +343,14 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit
   <div class="lb-card" data-ttv-nen="don-gian">
     <div class="lb-img"><img id="lb-img" alt=""><div class="pager" id="pager"></div></div>
     <div class="lb-side">
-      <button class="close" id="lb-close" aria-label="Đóng · Close">&times;</button>
+      <button class="close" id="lb-close" aria-label="Đóng · Close" data-aria-vi="Đóng · Close" data-aria-en="Close">&times;</button>
       <h3 id="lb-title" lang="vi"></h3>
       <p class="t-en" id="lb-title-en"></p>
       <p class="lb-when" id="lb-when"></p>
       <div id="lb-body"></div>
       <div class="lb-audio" id="lb-audio"></div>
-      <p class="hint">Chạm vào ảnh để phóng to · Tap the page to zoom</p>
-      <p class="lb-terms"><a href="#dieu-khoan" id="lb-terms">Chỉ để xem, phi lợi nhuận – không sao chép, không chia sẻ. Xem Lưu ý về sử dụng tài liệu <span class="en" lang="en">· View only, non-profit – no copying or sharing. See Terms of use</span></a></p>
+      <p class="hint"><span class="nn-vi">Chạm vào ảnh để phóng to · Tap the page to zoom</span><span class="nn-en" lang="en">Tap the page to zoom</span></p>
+      <p class="lb-terms"><a href="#dieu-khoan" id="lb-terms"><span class="nn-vi">Chỉ để xem, phi lợi nhuận – không sao chép, không chia sẻ. Xem Lưu ý về sử dụng tài liệu <span class="en" lang="en">· View only, non-profit – no copying or sharing. See Terms of use</span></span><span class="nn-en" lang="en">View only, non-profit – no copying or sharing. See Terms of use</span></a></p>
     </div>
   </div>
 </div>
@@ -392,17 +394,18 @@ function cassette(a, opts = {}){
   const rl = rMin + (rMax - rMin) * (1 - f), rr = rMin + (rMax - rMin) * f;
   const hub = (cx) => `<g class="reel"><circle cx="${cx}" cy="101" r="9" fill="#f7f1e6"/>${[0,60,120,180,240,300].map(d => `<rect x="${cx-1.6}" y="${101-8.5}" width="3.2" height="4.5" rx="1" fill="#3a3b3c" transform="rotate(${d} ${cx} 101)"/>`).join('')}<circle cx="${cx}" cy="101" r="3.2" fill="#3a3b3c"/></g>`;
   const title = opts.title ?? a.t;
-  return `<svg viewBox="0 0 240 152" role="img" aria-label="${esc('Băng số ' + a.so + ': ' + a.t + ', ' + a.ngay)}">
+  const nhanVi = 'Băng số ' + a.so + ': ' + a.t + ', ' + a.ngay, nhanEn = 'Tape ' + a.so + ': ' + a.t + ', ' + a.ngay;
+  return `<svg viewBox="0 0 240 152" role="img" aria-label="${esc(L(nhanVi, nhanEn))}" data-aria-vi="${esc(nhanVi)}" data-aria-en="${esc(nhanEn)}">
     <rect x="2" y="2" width="236" height="148" rx="12" fill="${shell}"/>
     <rect x="2" y="2" width="236" height="148" rx="12" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
     ${[[12,12],[228,12],[12,140],[228,140],[120,140]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="rgba(0,0,0,.35)"/><path d="M${x-2} ${y}h4" stroke="rgba(255,255,255,.4)" stroke-width="1"/>`).join('')}
     <rect x="20" y="14" width="200" height="62" rx="6" fill="#fffaf0"/>
     <rect x="20" y="14" width="200" height="14" rx="6" fill="${stripe}"/>
     <rect x="20" y="22" width="200" height="6" fill="${stripe}"/>
-    <text x="28" y="25" font-family="Nunito,sans-serif" font-weight="900" font-size="9.5" fill="${stripe === '#3A3B3C' || stripe === '#9E683C' ? '#F4F0EA' : '#3A3B3C'}" letter-spacing="1">BĂNG SỐ ${String(a.so).padStart(2,'0')}</text>
+    <text x="28" y="25" font-family="Nunito,sans-serif" font-weight="900" font-size="9.5" fill="${stripe === '#3A3B3C' || stripe === '#9E683C' ? '#F4F0EA' : '#3A3B3C'}" letter-spacing="1"><tspan class="nn-vi">BĂNG SỐ</tspan><tspan class="nn-en">TAPE</tspan> ${String(a.so).padStart(2,'0')}</text>
     <text x="212" y="25" text-anchor="end" font-family="Nunito,sans-serif" font-weight="800" font-size="9" fill="${stripe === '#3A3B3C' || stripe === '#9E683C' ? '#F4F0EA' : '#3A3B3C'}">${esc(a.ngay)}</text>
     <text x="120" y="50" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="${title.length > 24 ? 11.5 : 14}" fill="#3A3B3C">${esc(title.length > 32 ? title.slice(0,31) + '…' : title)}</text>
-    <text x="120" y="66" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="600" font-size="9.5" fill="#7a6a58">${esc(a.van && a.van.length ? 'vần ' + a.van.join(' – ') : a.te)} · ${fmt(a.dur)}</text>
+    <text x="120" y="66" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="600" font-size="9.5" fill="#7a6a58">${a.van && a.van.length ? '<tspan class="nn-vi">vần</tspan><tspan class="nn-en">rhyme</tspan> ' + esc(a.van.join(' – ')) : esc(a.te)} · ${fmt(a.dur)}</text>
     <rect x="58" y="82" width="124" height="38" rx="19" fill="#151617"/>
     <rect x="58" y="82" width="124" height="38" rx="19" fill="none" stroke="rgba(255,255,255,.12)"/>
     <circle class="tape-l" cx="90" cy="101" r="${rl.toFixed(1)}" fill="#4a3426"/>
@@ -419,13 +422,27 @@ function nhanNghe(dang){
   return dang ? `<span><span class="nn-vi">Tạm dừng</span><span class="nn-en" lang="en">Pause</span></span>`
               : `<span><span class="nn-vi">Nghe em đọc</span><span class="nn-en" lang="en">Listen</span></span>`;
 }
+/* Ngôn ngữ hiện tại: bộ mẫu chưa nạp (defer) thì đọc khoá của bộ mẫu (chỉ đọc, không ghi) */
+function nnHienTai(){
+  try { if (window.TTV && TTV.ngonNgu) return TTV.ngonNgu() === 'en' ? 'en' : 'vi'; } catch(e) {}
+  try { return localStorage.getItem('ttv-ngon-ngu') === 'en' ? 'en' : 'vi'; } catch(e) { return 'vi'; }
+}
+const L = (vi, en) => nnHienTai() === 'en' ? en : vi;
+/* Nhãn đọc màn hình và chữ thay thế: data-aria-vi/en, data-alt-vi/en */
+function apNhan(){
+  const en = nnHienTai() === 'en';
+  document.querySelectorAll('[data-aria-vi]').forEach(el => el.setAttribute('aria-label', en ? el.dataset.ariaEn : el.dataset.ariaVi));
+  document.querySelectorAll('[data-alt-vi]').forEach(el => el.setAttribute('alt', en ? el.dataset.altEn : el.dataset.altVi));
+}
 function apNgonNgu(nn){
-  if (nn !== 'vi' && nn !== 'en') { try { nn = (window.TTV && TTV.ngonNgu) ? TTV.ngonNgu() : 'vi'; } catch(e) { nn = 'vi'; } }
+  if (nn !== 'vi' && nn !== 'en') nn = nnHienTai();
   document.documentElement.lang = nn === 'en' ? 'en' : 'vi';
   document.documentElement.setAttribute('data-tl-nn', nn === 'en' ? 'en' : 'vi');
+  apNhan();
 }
-document.addEventListener('DOMContentLoaded', () => apNgonNgu());
-document.addEventListener('ttv-ngon-ngu', e => apNgonNgu(e.detail && e.detail.ngonNgu));
+apNgonNgu();
+document.addEventListener('DOMContentLoaded', () => { apNgonNgu(); syncUI(); });
+document.addEventListener('ttv-ngon-ngu', e => { apNgonNgu(e.detail && e.detail.ngonNgu); syncUI(); });
 
 /* ---------- Kệ băng và máy ---------- */
 const shelf = document.getElementById('shelf'), bay = document.getElementById('bay'), deck = document.getElementById('deck');
@@ -455,9 +472,9 @@ function syncUI(){
   bay.classList.toggle('spinning', on);
   const kp = document.getElementById('k-play');
   kp.innerHTML = (on ? ICON_PAUSE : ICON_PLAY) + `<span class="lbl">${on ? 'PAUSE' : 'PLAY'}</span>`;
-  kp.setAttribute('aria-pressed', on); kp.setAttribute('aria-label', on ? 'Tạm dừng · Pause' : 'Phát · Play');
+  kp.setAttribute('aria-pressed', on); kp.setAttribute('aria-label', on ? L('Tạm dừng · Pause', 'Pause') : L('Phát · Play', 'Play'));
   document.getElementById('k-all').setAttribute('aria-pressed', playAll);
-  document.getElementById('lcd-t').textContent = current ? `Băng ${String(current.so).padStart(2,'0')} · ${current.t}` : 'Chọn một cuộn băng · Pick a tape';
+  document.getElementById('lcd-t').textContent = current ? `${L('Băng', 'Tape')} ${String(current.so).padStart(2,'0')} · ${current.t}` : L('Chọn một cuộn băng · Pick a tape', 'Pick a tape');
   if (!current) document.getElementById('lcd-time').textContent = '0:00 / 0:00';
   document.querySelectorAll('.tape-btn').forEach(b => b.classList.toggle('loaded', !!current && b.dataset.tape === current.id));
   const la = document.getElementById('lb-audio');
@@ -558,10 +575,10 @@ ROOMS.forEach(r => {
   const ri = ROOMS.indexOf(r), nen = PHONG_NEN[ri % PHONG_NEN.length];
   sec.innerHTML = `<div class="wall" style="--nen-a:${nen[0]};--nen-b:${nen[1]};--nen-c:${nen[2]};--phong-mau:var(${TT_MAU[ri % TT_MAU.length]})">${trangTri(ri)}
     <div class="room-head">
-      <div class="room-no">${esc(r.no)}</div>
+      <div class="room-no"><span class="nn-vi">${esc(r.no)}</span><span class="nn-en" lang="en">Room ${ri + 1}</span></div>
       <h2 lang="vi">${esc(r.t)}</h2>
       <p class="h2-en">${esc(r.te)}</p>
-      <p class="desc"><span lang="vi">${esc(r.d)}</span><span class="en" lang="en">${esc(r.de)}</span></p>
+      <p class="desc"><span class="nn-vi" lang="vi">${esc(r.d)}</span><span class="en" lang="en">${esc(r.de)}</span></p>
     </div>
     <div class="gallery"></div></div>`;
   const g = sec.querySelector('.gallery');
@@ -575,8 +592,8 @@ ROOMS.forEach(r => {
     el.innerHTML = `
       <div class="khung-dan">
         <span class="bang-dinh trai" aria-hidden="true"></span><span class="bang-dinh phai" aria-hidden="true"></span>
-        <button class="frame-btn" data-open="${esc(p.id)}" aria-label="Xem gần: ${esc(p.t)}">
-          <img src="${esc(p.khung)}" alt="Trang vở viết tay: ${esc(p.t)}" width="${p.kw}" height="${p.kh}" loading="lazy">
+        <button class="frame-btn" data-open="${esc(p.id)}" aria-label="${esc(L('Xem gần: ', 'Look closer: ') + p.t)}" data-aria-vi="Xem gần: ${esc(p.t)}" data-aria-en="Look closer: ${esc(p.t)}">
+          <img src="${esc(p.khung)}" alt="${esc(L('Trang vở viết tay: ', 'Handwritten notebook page: ') + p.t)}" data-alt-vi="Trang vở viết tay: ${esc(p.t)}" data-alt-en="Handwritten notebook page: ${esc(p.t)}" width="${p.kw}" height="${p.kh}" loading="lazy">
         </button>
       </div>
       <div class="label">
@@ -585,7 +602,7 @@ ROOMS.forEach(r => {
         <p class="when">${esc(p.ngay)}</p>
         ${p.van.length ? `<div class="vans">${p.van.map(v => `<span class="van-chip"><span class="nn-vi">vần</span><span class="nn-en" lang="en">rhyme</span> <span lang="vi">${esc(v)}</span></span>`).join('')}</div>` : ''}
         <div class="label-actions">
-          <button class="btn" data-open="${esc(p.id)}">Xem gần <small>· Look closer</small></button>
+          <button class="btn" data-open="${esc(p.id)}"><span class="nn-vi">Xem gần <small>· Look closer</small></span><span class="nn-en" lang="en">Look closer</span></button>
           ${a ? `<button class="btn ghost" data-play="${esc(a.id)}">${ICON_PLAY}${nhanNghe(false)}</button>` : ''}
         </div>
       </div>`;
@@ -599,31 +616,31 @@ const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-im
 let lastFocus = null, openId = null;
 function showPage(p, i){
   lbImg.classList.remove('zoom');
-  lbImg.src = p.trang[i]; lbImg.alt = `Trang ${i+1}: ${p.t}`;
+  lbImg.src = p.trang[i]; lbImg.dataset.altVi = `Trang ${i+1}: ${p.t}`; lbImg.dataset.altEn = `Page ${i+1}: ${p.t}`; lbImg.alt = L(lbImg.dataset.altVi, lbImg.dataset.altEn);
   document.querySelectorAll('#pager button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
 }
 function openLb(id, fromHash){
   const p = byId[id]; if (!p) return;
   lastFocus = document.activeElement; openId = id;
   const pager = document.getElementById('pager');
-  pager.innerHTML = p.trang.length > 1 ? p.trang.map((_, i) => `<button data-pg="${i}">Trang ${i+1} · Page ${i+1}</button>`).join('') : '';
+  pager.innerHTML = p.trang.length > 1 ? p.trang.map((_, i) => `<button data-pg="${i}"><span class="nn-vi">Trang ${i+1} · Page ${i+1}</span><span class="nn-en" lang="en">Page ${i+1}</span></button>`).join('') : '';
   showPage(p, 0);
   document.getElementById('lb-title').textContent = p.t;
   document.getElementById('lb-title-en').textContent = p.te;
-  document.getElementById('lb-when').textContent = p.ngay + (p.van.length ? ' · vần ' + p.van.join(', ') : '');
+  document.getElementById('lb-when').innerHTML = esc(p.ngay) + (p.van.length ? ' · <span class="nn-vi">vần</span><span class="nn-en" lang="en">rhymes</span> <span lang="vi">' + esc(p.van.join(', ')) + '</span>' : '');
   let body = '';
   if (p.dong) body = `<ul class="lines">${p.dong.map(([v, vi, en]) => `<li class="${v ? '' : 'novan'}">${v ? `<span class="v">${esc(v)}</span>` : ''}<span class="vi" lang="vi">${esc(vi)}</span><span class="e" lang="en">${esc(en)}</span></li>`).join('')}</ul>`;
-  else if (p.tom) body = `<div class="tom"><small>TÓM TẮT · IN SHORT</small>${esc(p.tom)}<span class="en">${esc(p.tome)}</span></div>`;
-  else body = `<div class="tom">Luyện viết vần ${p.van.map(esc).join(', ')} và các tiếng: đèn, pin, nến, cún.<span class="en">Practising the rhymes ${p.van.map(esc).join(', ')} with the words lamp, battery, candle and puppy.</span></div>`;
+  else if (p.tom) body = `<div class="tom"><small><span class="nn-vi">TÓM TẮT · IN SHORT</span><span class="nn-en" lang="en">IN SHORT</span></small><span lang="vi">${esc(p.tom)}</span><span class="en" lang="en">${esc(p.tome)}</span></div>`;
+  else body = `<div class="tom"><span class="nn-vi">Luyện viết vần ${p.van.map(esc).join(', ')} và các tiếng: đèn, pin, nến, cún.</span><span class="en" lang="en">Practising the rhymes ${p.van.map(esc).join(', ')} with the words lamp, battery, candle and puppy.</span></div>`;
   document.getElementById('lb-body').innerHTML = body;
   const box = document.getElementById('lb-audio'), a = audioOf[id];
   if (a) {
     box.className = 'lb-audio'; box.dataset.aid = a.id;
-    box.innerHTML = cassette(a) + `<div class="k"><b>Nghe em đọc · Listen</b><span style="opacity:.8">${fmt(a.dur)}</span><button class="key play" id="lb-key">${ICON_PLAY}${nhanNghe(false)}</button></div>`;
+    box.innerHTML = cassette(a) + `<div class="k"><b><span class="nn-vi">Nghe em đọc · Listen</span><span class="nn-en" lang="en">Listen</span></b><span style="opacity:.8">${fmt(a.dur)}</span><button class="key play" id="lb-key">${ICON_PLAY}${nhanNghe(false)}</button></div>`;
     document.getElementById('lb-key').addEventListener('click', () => { playAll = false; load(a.id); });
   } else {
     box.className = 'lb-audio none'; delete box.dataset.aid;
-    box.innerHTML = `Giọng đọc của em sẽ được cập nhật.<br><span style="opacity:.8">The child's reading will be added soon.</span>`;
+    box.innerHTML = `<span class="nn-vi">Giọng đọc của em sẽ được cập nhật.<br></span><span style="opacity:.8" lang="en">The child's reading will be added soon.</span>`;
   }
   updateTape(); syncUI();
   lb.classList.add('open'); document.body.style.overflow = 'hidden';
@@ -677,6 +694,7 @@ document.addEventListener('DOMContentLoaded', () => {
   img.src = src;
 });
 
+syncUI();
 function fromHash(){ const h = location.hash.slice(1); if (h && byId[h]) openLb(h, true); }
 window.addEventListener('hashchange', fromHash);
 fromHash();
