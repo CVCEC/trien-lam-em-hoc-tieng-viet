@@ -224,6 +224,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit
   .lb-img{border-radius:14px 14px 0 0}
   .lb-img img{max-height:58vh}
   .hero{padding-bottom:90px}
+  .hero.tl-hero{padding-bottom:20px}
   .piece{--w:100% !important}
   section.room{padding:0 6px}
   .wall{border-radius:26px;padding:24px 0 36px}
@@ -246,12 +247,95 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit
   .lcd{font-size:13px;padding:6px 10px}
   .shelf-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:14px 10px 20px}
 }
+/* ---------- Banner tranh vẽ 2D: phòng triển lãm (CVCEC 04-12-2026) ----------
+   Tường, sàn gỗ, dây cờ, khung tranh, đèn rọi, giá vẽ vẽ bằng SVG phẳng; Trâu Con là ảnh chính thức (TTV_DANH_SACH, góc trienlam). */
+:root{--tl-tuong:var(--ttv-goc-nhat);--tl-san:#E6C193;--tl-san-dam:#CFA06C;--tl-chan-tuong:var(--ttv-goc-dam);--tl-go:#A0643A;--tl-day:#B08A6A;--tl-ke:#E9DCC9}
+.hero.tl-hero{padding:0 20px 28px}
+.tl-phong{margin:0 -20px;position:relative;overflow:hidden;isolation:isolate;padding:46px 20px 0;background:linear-gradient(to bottom,var(--tl-tuong) 0,var(--tl-tuong) calc(100% - 70px),var(--tl-chan-tuong) calc(100% - 70px),var(--tl-chan-tuong) calc(100% - 62px),var(--tl-san) calc(100% - 62px));border-radius:0 0 32px 32px}
+.tl-phong::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62px;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 118px,var(--tl-san-dam) 118px 121px)}
+.tl-day-co{position:absolute;left:0;top:0;display:block}
+.tl-phong h1{text-shadow:0 0 8px var(--tl-tuong),0 0 3px var(--tl-tuong)}
+.tl-deco{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.tl-deco svg{position:absolute;display:block;height:auto}
+.tl-tranh-trai{left:2.5%;bottom:70px;width:min(156px,15vw)}
+.tl-deco .tl-tranh-nho{display:none;left:calc(2.5% + 164px);bottom:92px;width:96px}
+@media (min-width:1200px){.tl-deco .tl-tranh-nho{display:block}}
+.tl-gia-ve{right:3%;bottom:14px;width:min(170px,16vw)}
+.tl-phong .gioi-thieu{position:relative;max-width:600px;margin:50px auto 0;padding-bottom:14px}
+.tl-phong .gt-trau{width:160px}
+@media (max-width:1000px) and (min-width:761px){.tl-phong .gioi-thieu{max-width:520px}}
+@media (max-width:760px){
+  .tl-phong{padding:44px 14px 0;border-radius:0 0 26px 26px}
+  .tl-deco{position:relative;inset:auto;z-index:0;display:flex;justify-content:space-between;align-items:flex-end;height:118px;margin:8px -4px 0}
+  .tl-deco svg{position:static}
+  .tl-tranh-trai{width:118px}
+  .tl-deco .tl-tranh-nho{display:block;width:70px;margin-bottom:12px}
+  .tl-gia-ve{width:76px}
+  .tl-phong .gioi-thieu{margin-top:8px}
+  .tl-phong .gt-trau{width:100px}
+}
 </style>
 </head>
 <body>
-<header class="hero ttv-canh">
-  <div class="kicker"><span class="nn-vi">Triển lãm</span><span class="nn-en" lang="en">Exhibition</span></div>
-  <h1><span class="nn-vi" lang="vi">Triển lãm Em học tiếng Việt</span><span class="nn-en" lang="en">Learning Vietnamese Exhibition</span></h1>
+<header class="hero tl-hero">
+  <!-- Banner tranh vẽ 2D (CVCEC 04-12-2026): phòng triển lãm phẳng – dây cờ, khung tranh treo tường có đèn rọi, giá vẽ, sàn gỗ. Trâu Con là ảnh chính thức của bộ mẫu (không vẽ lại). -->
+  <div class="tl-phong">
+    <svg class="tl-day-co" aria-hidden="true" focusable="false" width="100%" height="44">
+      <defs><pattern id="tlCo" width="280" height="44" patternUnits="userSpaceOnUse">
+        <path d="M0 6 Q140 18 280 6" style="fill:none;stroke:var(--tl-day);stroke-width:2"/>
+        <path d="M8 8 h28 l-14 26z" style="fill:var(--tt-do)"/><path d="M48 11 h28 l-14 26z" style="fill:var(--tt-cam)"/><path d="M88 13 h28 l-14 26z" style="fill:var(--tt-vang)"/><path d="M128 13 h28 l-14 26z" style="fill:var(--tt-la)"/><path d="M168 13 h28 l-14 26z" style="fill:var(--tt-lam)"/><path d="M208 11 h28 l-14 26z" style="fill:var(--tt-tim)"/><path d="M248 8 h28 l-14 26z" style="fill:var(--tt-hong)"/>
+      </pattern></defs>
+      <rect width="100%" height="44" fill="url(#tlCo)"/>
+    </svg>
+    <div class="kicker"><span class="nn-vi">Triển lãm</span><span class="nn-en" lang="en">Exhibition</span></div>
+    <h1><span class="nn-vi" lang="vi">Triển lãm Em học tiếng Việt</span><span class="nn-en" lang="en">Learning Vietnamese Exhibition</span></h1>
+    <div class="tl-deco" aria-hidden="true">
+      <!-- Khung tranh phong cảnh + đèn rọi -->
+      <svg class="tl-tranh-trai" viewBox="0 0 220 230" focusable="false">
+        <path d="M96 0 h28 v10 h-28z" style="fill:var(--ttv-chu)"/><path d="M100 10 h20 l6 12 h-32z" style="fill:var(--ttv-chu)"/>
+        <polygon points="96,22 124,22 214,226 6,226" style="fill:var(--ttv-mat-troi);opacity:.5"/>
+        <rect x="18" y="60" width="184" height="140" rx="10" style="fill:var(--ttv-sao)"/>
+        <rect x="30" y="72" width="160" height="116" rx="4" style="fill:var(--ttv-troi)"/>
+        <circle cx="156" cy="100" r="16" style="fill:var(--ttv-mat-troi)"/>
+        <g style="fill:var(--ttv-may)"><rect x="50" y="94" width="54" height="16" rx="8"/><circle cx="70" cy="94" r="10"/></g>
+        <path d="M30 160 Q80 128 130 150 T190 144 V188 H30Z" style="fill:var(--ttv-lua-sang)"/>
+        <path d="M30 174 Q100 156 190 170 V188 H30Z" style="fill:var(--ttv-lua)"/>
+        <path d="M72 162 v-14 l14 -12 14 12 v14z" style="fill:var(--ttv-kem-rom)"/><path d="M66 150 l20 -18 20 18" style="fill:none;stroke:var(--ttv-chinh);stroke-width:5;stroke-linejoin:round;stroke-linecap:round"/>
+      </svg>
+      <!-- Khung tranh nhỏ: trang vở có nét chữ -->
+      <svg class="tl-tranh-nho" viewBox="0 0 130 170" focusable="false">
+        <path d="M51 0 h28 v10 h-28z" style="fill:var(--ttv-chu)"/><path d="M55 10 h20 l6 12 h-32z" style="fill:var(--ttv-chu)"/>
+        <polygon points="51,22 79,22 128,168 2,168" style="fill:var(--ttv-mat-troi);opacity:.5"/>
+        <rect x="14" y="50" width="102" height="112" rx="8" style="fill:var(--ttv-goc)"/>
+        <rect x="24" y="60" width="82" height="92" rx="3" style="fill:var(--ttv-the)"/>
+        <path d="M32 82 H98 M32 102 H98 M32 122 H98 M32 142 H98" style="stroke:var(--tl-ke);stroke-width:2"/>
+        <path d="M40 78 q8 -14 14 0 q-6 8 -14 0 M60 66 v12 M66 78 q8 -14 14 0 q-6 8 -14 0" style="fill:none;stroke:var(--tt-lam);stroke-width:3.5;stroke-linecap:round"/>
+        <path d="M40 98 c6 -8 12 6 18 -2 s12 6 18 -2 s10 4 14 0" style="fill:none;stroke:var(--tt-lam);stroke-width:3.5;stroke-linecap:round"/>
+        <path d="M40 118 c6 -8 12 6 18 -2 s12 6 18 -2" style="fill:none;stroke:var(--tt-lam);stroke-width:3.5;stroke-linecap:round"/>
+        <path d="M88 132 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" style="fill:var(--ttv-sao)"/>
+      </svg>
+      <!-- Giá vẽ -->
+      <svg class="tl-gia-ve" viewBox="0 0 170 230" focusable="false">
+        <path d="M84 8 L30 226 M86 8 L140 226 M85 8 V200" style="fill:none;stroke:var(--tl-go);stroke-width:9;stroke-linecap:round"/>
+        <rect x="20" y="132" width="130" height="12" rx="6" style="fill:var(--tl-go)"/>
+        <rect x="24" y="30" width="122" height="104" rx="6" style="fill:var(--ttv-the)"/>
+        <rect x="24" y="30" width="122" height="104" rx="6" style="fill:none;stroke:var(--tl-ke);stroke-width:3"/>
+        <path d="M36 122 a49 49 0 0 1 98 0" style="fill:none;stroke:var(--tt-do);stroke-width:7"/>
+        <path d="M44 122 a41 41 0 0 1 82 0" style="fill:none;stroke:var(--tt-vang);stroke-width:7"/>
+        <path d="M52 122 a33 33 0 0 1 66 0" style="fill:none;stroke:var(--tt-la);stroke-width:7"/>
+        <path d="M60 122 a25 25 0 0 1 50 0" style="fill:none;stroke:var(--tt-lam);stroke-width:7"/>
+        <circle cx="120" cy="52" r="10" style="fill:var(--ttv-sao)"/>
+        <g transform="translate(118 200)"><ellipse rx="26" ry="14" style="fill:var(--ttv-kem-rom)"/><circle cx="-12" cy="-2" r="4" style="fill:var(--tt-do)"/><circle cx="0" cy="-6" r="4" style="fill:var(--tt-lam)"/><circle cx="12" cy="-2" r="4" style="fill:var(--tt-la)"/></g>
+      </svg>
+    </div>
+    <div class="gioi-thieu">
+      <img class="gt-trau" id="gt-trau" alt="Trâu Con" width="407" height="400">
+      <div class="ttv-bong-thoai gt-loi">
+        <p class="nn-vi" lang="vi">Chào các bạn! Mình là Trâu Con. Mời các bạn cùng mình đi xem những trang vở và nghe giọng đọc của các bạn nhỏ đang học tiếng Việt nhé!</p>
+        <span class="en" lang="en">Hello! I'm Trâu Con. Come with me to see the notebook pages and hear the voices of young learners of Vietnamese.</span>
+      </div>
+    </div>
+  </div>
   <div class="muc-dich" role="note">
     <span class="md-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h10a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H4zm16 0h-1.2A5.9 5.9 0 0 1 20 8v9.6A3 3 0 0 1 21 20V5a1 1 0 0 0-1-1zM7 8v2h7V8zm0 4v2h5v-2z"/></svg></span>
     <p class="nn-vi" lang="vi">Đây là những sản phẩm trong quá trình học tiếng Việt của các em học sinh CVCEC.</p>
@@ -259,13 +343,6 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit
   </div>
   <p class="intro"><span class="nn-vi">Những trang vở và giọng đọc của các em lớn lên ở Canada đang học tiếng Việt. Mỗi nét chữ, mỗi câu đọc là một bước nhỏ trên hành trình giữ tiếng nói của gia đình.</span>
     <span class="en" lang="en">Notebook pages and voices of children growing up in Canada as they learn Vietnamese. Every handwritten line and every sentence read aloud is a small step in keeping their family's language alive.</span></p>
-  <div class="gioi-thieu">
-    <img class="gt-trau" id="gt-trau" alt="Trâu Con" width="407" height="400">
-    <div class="ttv-bong-thoai gt-loi">
-      <p class="nn-vi" lang="vi">Chào các bạn! Mình là Trâu Con. Mời các bạn cùng mình đi xem những trang vở và nghe giọng đọc của các bạn nhỏ đang học tiếng Việt nhé!</p>
-      <span class="en" lang="en">Hello! I'm Trâu Con. Come with me to see the notebook pages and hear the voices of young learners of Vietnamese.</span>
-    </div>
-  </div>
   <ol class="cach-xem" aria-label="Cách xem triển lãm" data-aria-vi="Cách xem triển lãm" data-aria-en="How to visit">
     <li><a href="#phong-nghe" style="--m:var(--tt-lam)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1v-7H6v-2a6 6 0 0 1 12 0v2h-2v7h1a3 3 0 0 0 3-3v-6a8 8 0 0 0-8-8z"/></svg></span><b><span class="nn-vi">Nghe băng</span><span class="nn-en" lang="en">Listen to the tapes</span></b><span class="vi nn-vi">Chọn một cuộn băng trên kệ để nghe các bạn đọc.</span><span class="en" lang="en">Pick a tape from the shelf and listen.</span></a></li>
     <li><a href="#gian-om" style="--m:var(--tt-hong)"><span class="cx-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></span><b><span class="nn-vi">Dạo các gian tranh</span><span class="nn-en" lang="en">Walk through the rooms</span></b><span class="vi nn-vi">Mỗi gian là một bài học: vần, câu và đoạn văn.</span><span class="en" lang="en">Each room is one lesson: rhymes, sentences, short essays.</span></a></li>
